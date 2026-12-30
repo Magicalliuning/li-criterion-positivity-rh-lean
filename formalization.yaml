@@ -1,0 +1,34 @@
+version: 1
+project:
+  name: "Li's Criterion Positivity (RiemannHypothesis.li_criterion_rhs) via RH and SchoenfeldRH"
+  description: >-
+    Lean 4 (v4.35.0, Mathlib 56a00585) formalization of RiemannHypothesis.li_criterion_rhs
+    (positivity of Li's coefficients lambda n > 0 for all n > 0) from google-deepmind/formal-conjectures,
+    with a pure-Mathlib core and full SchoenfeldRH discharge from Mathlib's RiemannHypothesis.
+  license: Apache-2.0
+authors:
+  - name: "Magicalliuning"
+    github: "Magicalliuning"
+classification:
+  arxiv:
+    - math.NT
+  msc2020:
+    - "11M26"
+sources:
+  - title: "The positivity of a sequence of numbers and the Riemann hypothesis"
+    authors:
+      - name: "Xian-Jin Li"
+    identifier: "J. Number Theory 65 (1997), 325-333"
+    location: "Positivity direction of Li's criterion (li_criterion_rhs)"
+    relationship: formalizes
+related_formalizations:
+  - name: "Andrew V. Sutherland, SchoenfeldRH & grh-lean (https://math.mit.edu/~drew/shortgrh/)"
+    url: "https://math.mit.edu/~drew/shortgrh/"
+    relationship: builds-on
+  - name: "google-deepmind/formal-conjectures (FormalConjectures/Paper/RiemannHypothesisEquivalents.lean)"
+    url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Paper/RiemannHypothesisEquivalents.lean"
+    relationship: formalizes
+automation:
+  methods:
+    - ai-assisted
+  notes: "Lean 4.35.0 formalization verified with -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true and #guard_msgs axiom audit."
