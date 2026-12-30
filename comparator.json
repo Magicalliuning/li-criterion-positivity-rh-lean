@@ -1,13 +1,14 @@
 {
-  "challenge_module": "LiCriterionPositivity",
-  "solution_module": "Audit",
+  "challenge_module": "LiCriterionChallenge",
+  "solution_module": "LiCriterionSolution",
   "theorem_names": [
-    "Audit.li_criterion_rhs_of_rh"
+    "RiemannHypothesis.li_criterion_rhs_of_rh",
+    "RiemannHypothesis.li_criterion_rhs_of_riemannHypothesis"
   ],
+  "definition_names": [],
   "permitted_axioms": [
     "propext",
-    "Classical.choice",
-    "Quot.sound"
-  ],
-  "enable_nanoda": false
+    "Quot.sound",
+    "Classical.choice"
+  ]
 }

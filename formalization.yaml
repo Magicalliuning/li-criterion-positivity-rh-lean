@@ -1,34 +1,105 @@
-version: 1
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
 project:
-  name: "Li's Criterion Positivity (RiemannHypothesis.li_criterion_rhs) via RH and SchoenfeldRH"
+  name: "Li's Criterion Positivity (RiemannHypothesis.li_criterion_rhs) under the Riemann Hypothesis"
   description: >-
-    Lean 4 (v4.35.0, Mathlib 56a00585) formalization of RiemannHypothesis.li_criterion_rhs
-    (positivity of Li's coefficients lambda n > 0 for all n > 0) from google-deepmind/formal-conjectures,
-    with a pure-Mathlib core and full SchoenfeldRH discharge from Mathlib's RiemannHypothesis.
-  license: Apache-2.0
-authors:
-  - name: "Magicalliuning"
-    github: "Magicalliuning"
+    Lean 4 formalization of the positivity direction of Li's criterion (λ_n > 0 for all n > 0,
+    matching RiemannHypothesis.li_criterion_rhs in google-deepmind/formal-conjectures). Contains
+    a self-contained pure-Mathlib core proving positivity from RH plus zero-set square-summability
+    and infinitude, together with a complete SchoenfeldRH discharge proving λ_n > 0 directly from
+    Mathlib's RiemannHypothesis alone.
+  authors:
+    - "Magicalliuning"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Magicalliuning"
+
 classification:
   arxiv:
-    - math.NT
+    - "math.NT"
   msc2020:
     - "11M26"
+
 sources:
   - title: "The positivity of a sequence of numbers and the Riemann hypothesis"
     authors:
-      - name: "Xian-Jin Li"
-    identifier: "J. Number Theory 65 (1997), 325-333"
-    location: "Positivity direction of Li's criterion (li_criterion_rhs)"
-    relationship: formalizes
+      - "Xian-Jin Li"
+    id: "https://doi.org/10.1006/jnth.1997.2137"
+    type: "paper"
+    location: "J. Number Theory 65 (1997), 325-333"
+    relationship: "formalizes"
+    note: >-
+      Formalizes the RH ⇒ (∀ n > 0, λ_n > 0) direction of Li's criterion, matching
+      RiemannHypothesis.li_criterion_rhs in formal-conjectures.
+
 related_formalizations:
-  - name: "Andrew V. Sutherland, SchoenfeldRH & grh-lean (https://math.mit.edu/~drew/shortgrh/)"
-    url: "https://math.mit.edu/~drew/shortgrh/"
-    relationship: builds-on
-  - name: "google-deepmind/formal-conjectures (FormalConjectures/Paper/RiemannHypothesisEquivalents.lean)"
-    url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Paper/RiemannHypothesisEquivalents.lean"
-    relationship: formalizes
+  - id: "https://github.com/AndrewVSutherland/schoenfeld-rh-lean/tree/7c447f133be3fe12fde0f6129565858d851da0a2"
+    relationship: "builds-on"
+    note: "Uses SchoenfeldRH zero-sum and Poisson formula infrastructure to discharge zero-set data from Mathlib's RiemannHypothesis."
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/13127"
+    relationship: "adapts"
+    note: "Formal Conjectures PR #13127 targeting FormalConjectures/Paper/RiemannHypothesisEquivalents.lean."
+
+status:
+  scope: >-
+    Proves both the pure-Mathlib core theorem li_criterion_rhs_of_rh and the full RH-only theorem
+    li_criterion_rhs_of_riemannHypothesis (∀ n > 0, 0 < lambda n from Mathlib's RiemannHypothesis)
+    with zero sorry and zero custom axioms. Does not prove the converse direction (positivity ⇒ RH)
+    or re-prove RH itself.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "RiemannHypothesis.li_criterion_rhs_of_rh"
+      file: "LiCriterionPositivity/LiCriterion.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+    - declaration: "RiemannHypothesis.li_criterion_rhs_of_riemannHypothesis"
+      file: "LiCriterionSolution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
 automation:
   methods:
-    - ai-assisted
-  notes: "Lean 4.35.0 formalization verified with -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true and #guard_msgs axiom audit."
+    - method: "agent"
+      models:
+        - "gemini-4-neon-xhigh"
+      framework: "Antigravity"
+      tool_setup: "AI-assisted Lean 4 formalization verified with Lean 4.35.0, lake comparator, NanoDa, and con-ron."
+  notes: "Human-directed specification and audit with AI-assisted Lean proof construction."
+
+fidelity:
+  divergences: >-
+    Formalizes the positivity direction (RH ⇒ ∀ n > 0, λ_n > 0) only, keeping Mathlib's
+    RiemannHypothesis as an explicit hypothesis.
+
+review:
+  status: "author-verified"
+  notes: >-
+    Verified locally with scripts/check-lean-sources.py, formalization.yaml v0.4 JSON schema,
+    lake env printenv, Lean 4.35.0 (-DwarningAsError=true -DautoImplicit=false), and lake comparator
+    with NanoDa and con-ron external kernels.
+
+alignment:
+  namespace: "RiemannHypothesis"
+  statements:
+    - source: "Li (1997), positivity direction (RH ⇒ λ_n > 0)"
+      lean: "RiemannHypothesis.li_criterion_rhs_of_riemannHypothesis"
+      module: "LiCriterionChallenge"
+      status: "proved"
+      note: "Exact match to RiemannHypothesis.li_criterion_rhs from Mathlib's RiemannHypothesis alone."
+
+acknowledgements: >-
+  Built on Mathlib4 and AndrewVSutherland/schoenfeld-rh-lean.

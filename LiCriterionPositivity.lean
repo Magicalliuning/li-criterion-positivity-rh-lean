@@ -1,1 +1,3 @@
-import LiCriterionPositivity.LiCriterion
+module
+
+public import LiCriterionPositivity.LiCriterion

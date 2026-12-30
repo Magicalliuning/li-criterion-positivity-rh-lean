@@ -1,6 +1,10 @@
-import Mathlib.NumberTheory.LSeries.RiemannZeta
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Analysis.Normed.Field.Basic
+module
+
+public import Mathlib.NumberTheory.LSeries.RiemannZeta
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Analysis.Normed.Field.Basic
+
+@[expose] public section
 
 open Complex
 
@@ -199,3 +203,4 @@ theorem li_criterion_rhs_of_rh (hRH : _root_.RiemannHypothesis) (hData : Nontriv
   exact lt_of_lt_of_le hterm_pos hle
 
 end RiemannHypothesis
+end

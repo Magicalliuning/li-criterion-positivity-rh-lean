@@ -1,7 +1,11 @@
-import LiCriterionPositivity
-import SchoenfeldRH.ZeroSum.Basic
-import SchoenfeldRH.ZeroSum.RealAxis
-import Mathlib.NumberTheory.Harmonic.ZetaAsymp
+module
+
+public import LiCriterionPositivity
+public import SchoenfeldRH.ZeroSum.Basic
+public import SchoenfeldRH.ZeroSum.RealAxis
+public import Mathlib.NumberTheory.Harmonic.ZetaAsymp
+
+public section
 
 open Complex
 
@@ -212,12 +216,6 @@ theorem li_criterion_rhs_of_riemannHypothesis (hRH : _root_.RiemannHypothesis)
   RiemannHypothesis.li_criterion_rhs_of_rh hRH
     (nontrivialPosZerosData_of_RH hRH) hn
 
-/--
-info: 'VerifyWithSchoenfeldRH.li_criterion_rhs_of_riemannHypothesis' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
--/
-#guard_msgs in
-#print axioms VerifyWithSchoenfeldRH.li_criterion_rhs_of_riemannHypothesis
 
 end VerifyWithSchoenfeldRH
+end
